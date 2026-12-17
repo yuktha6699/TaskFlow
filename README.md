@@ -1,29 +1,40 @@
-# TaskFlow – Task Management System
+# TaskFlow – MERN Stack Task Management System
 
-TaskFlow is a MERN-stack task management application that helps users create, organize, track, and manage their daily tasks through a simple dashboard.
+TaskFlow is a full-stack task management application developed using the MERN stack. It helps users create, organize, track, search, and manage their daily tasks through a simple and user-friendly dashboard.
 
 ## Features
 
-- **Dashboard:** View total tasks, completed tasks, pending tasks, and productivity.
+- **Dashboard:** Displays total tasks, completed tasks, pending tasks, and productivity.
 - **Create Tasks:** Add tasks with a title, description, priority, and due date.
-- **View Tasks:** Display all tasks in one place.
+- **View Tasks:** View all tasks in one place.
 - **Complete Tasks:** Mark tasks as completed.
 - **Delete Tasks:** Remove tasks when they are no longer needed.
 - **Search Tasks:** Search tasks by title or description.
 - **Completed Tasks:** View completed tasks separately.
-- **Error Handling:** Display messages when API requests fail.
+- **Input Validation:** Validates task information before saving.
+- **Error Handling:** Handles invalid requests, missing tasks, and API errors.
 
 ## Technologies Used
 
+**Frontend**
 - React.js
+- Vite
+- Axios
+- React Router DOM
+- Lucide React
+- CSS
+
+**Backend**
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- Axios
-- React Router
-- Lucide React
-- CSS
+
+**Development Tools**
+- Visual Studio Code
+- Code0
+- Git and GitHub
+- MongoDB Atlas
 
 ## Project Structure
 
@@ -39,7 +50,9 @@ TaskFlow/
 │
 ├── server/
 │   ├── models/
+│   │   └── Task.js
 │   ├── routes/
+│   │   └── taskRoutes.js
 │   ├── server.js
 │   └── package.json
 │
@@ -49,21 +62,26 @@ TaskFlow/
 
 ## Installation and Setup
 
+### Prerequisites
+- Node.js and npm
+- MongoDB Atlas account or local MongoDB installation
+- Git
+
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/yuktha6699/TaskFlow.git
 cd TaskFlow
 ```
 
-### 2. Start the backend
+### 2. Set up the backend
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the server folder:
+Create a `.env` file inside the `server` directory:
 
 ```env
 PORT=5000
@@ -76,9 +94,11 @@ Start the backend:
 npm run dev
 ```
 
-### 3. Start the frontend
+The backend runs at `http://localhost:5000`.
 
-Open another terminal:
+### 3. Set up the frontend
+
+Open a second terminal:
 
 ```bash
 cd client
@@ -86,37 +106,68 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed in the terminal, usually:
-
-`http://localhost:5173`
+Open `http://localhost:5173` in your browser.
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/tasks` | Get all tasks |
-| POST | `/api/tasks` | Create a task |
-| PUT | `/api/tasks/:id` | Update a task |
+| GET | `/api/tasks` | Retrieve all tasks |
+| POST | `/api/tasks` | Create a new task |
+| PUT | `/api/tasks/:id` | Update an existing task |
 | DELETE | `/api/tasks/:id` | Delete a task |
+
+### API Validation and Error Handling
+
+- Rejects missing or empty task titles.
+- Validates task IDs before database operations.
+- Allows only supported fields during updates.
+- Rejects empty update requests and unexpected fields.
+- Returns appropriate HTTP status codes, including 400, 404, and 500.
 
 ## Database
 
-TaskFlow uses MongoDB to store task information. Mongoose is used to define the task schema and interact with the database.
+TaskFlow uses MongoDB to store task information. Mongoose provides the task schema and database operations.
+
+Each task contains:
+- Title
+- Description
+- Priority
+- Due date
+- Completion status
+- Creation and update timestamps
 
 ## Screenshots
 
-Screenshots of the dashboard, task management page, and completed tasks page will be added here.
+### Dashboard
+![TaskFlow Dashboard](screenshots/dashboard.png)
+
+### My Tasks
+![My Tasks](screenshots/my-tasks.png)
+
+### Add Task
+![Add Task](screenshots/add-task.png)
+
+### Completed Tasks
+![Completed Tasks](screenshots/completed.png)
 
 ## AI-Assisted Development – Code0
 
-The Code0 VS Code extension was used during development. The following activities will be documented based on the actual tasks performed with Code0:
+Code0 was used as an AI development assistant during the development of TaskFlow.
 
-1. **Code assistance:** [Add the actual prompt, assistance received, and outcome.]
-2. **Code review:** [Add what Code0 reviewed and what you independently verified.]
-3. **Debugging:** [Add the issue investigated and how it was resolved.]
-4. **Testing or improvement:** [Add the actual task and result.]
+The following activities were performed:
 
-All generated suggestions were reviewed and tested independently before being included in the project.
+1. **Architecture and Risk Assessment:** Used Code0 to review the overall TaskFlow architecture and identify potential issues involving API design, navigation, configuration, and error handling. Independently reviewed the findings.
+
+2. **Backend API Review:** Asked Code0 to inspect `taskRoutes.js` and `Task.js` for title validation, invalid task IDs, update-field restrictions, HTTP status codes, and unexpected data.
+
+3. **Backend Validation Improvements:** Used Code0 to apply the approved improvements to `server/routes/taskRoutes.js` only. Independently checked the changes and JavaScript syntax.
+
+4. **API Testing:** Tested invalid task IDs, unsupported update fields, empty update requests, and valid task updates. Verified that the API returned suitable responses.
+
+5. **Build Verification:** Ran the frontend production build and backend JavaScript syntax checks to verify the project.
+
+Code suggestions were reviewed and tested independently before being accepted.
 
 ## Future Improvements
 
